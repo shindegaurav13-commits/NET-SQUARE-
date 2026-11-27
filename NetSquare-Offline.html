@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NET SQUARE innovation for you</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--text:#1c1f24;--muted:#6b7280;--line:#e5e7eb;--accent:#1d6fe0;--red:#d93025;--green:#188038;--amber:#b06000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--card:#1e2126;--text:#eceff3;--muted:#9aa3af;--line:#2d3138;--accent:#5b9bff;--red:#ff6b61;--green:#5fd37f;--amber:#f2b34a}}
+:root[data-theme="dark"]{--bg:#14161a;--card:#1e2126;--text:#eceff3;--muted:#9aa3af;--line:#2d3138;--accent:#5b9bff;--red:#ff6b61;--green:#5fd37f;--amber:#f2b34a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Segoe UI,sans-serif;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:22px}
+.sum span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 2px;font-size:13px !important;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:15px}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;margin-bottom:12px}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.add{padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:15px}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:8px}
+.item.late{border-left-color:var(--red)}.item.today{border-left-color:var(--amber)}
+.top{display:flex;justify-content:space-between;gap:8px}
+.name{font-weight:600}.amt{font-weight:600}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.tag{font-size:12px;font-weight:600}
+.late .tag{color:var(--red)}.today .tag{color:var(--amber)}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.acts a,.acts button{padding:10px 14px;min-height:42px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px;text-decoration:none}
+button{touch-action:manipulation;cursor:pointer}
+.mini{padding:8px 12px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;font-size:14px}
+.acts .wa{background:var(--green);color:#fff;border-color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.hdr{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0a2f78,#1d6fe0);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(29,111,224,.35)}
+.hdr img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.hdr .ttl{font-size:22px;font-weight:800;letter-spacing:1px}.hdr .sub{font-size:12px;opacity:.9}
+.wrap{max-width:720px}
+.sum div{box-shadow:0 1px 4px rgba(0,0,0,.08);border-top:3px solid var(--accent)}
+.item{box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.tabs button.on{box-shadow:0 2px 8px rgba(29,111,224,.4)}
+.xw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.xl{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+.xl th{background:#1d6fe0;color:#fff;padding:9px 6px;text-align:left;white-space:nowrap;font-weight:600}
+.xl td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.xl tbody tr:nth-child(even) td{background:var(--bg)}
+.xl tfoot td{font-weight:700;background:var(--line);border-top:2px solid var(--text)}
+.xl tr.late td:first-child{border-left:4px solid var(--red)}.xl tr.late .st{color:var(--red);font-weight:600}
+.xl tr.today td:first-child{border-left:4px solid var(--amber)}.xl tr.today .st{color:var(--amber);font-weight:600}
+.xl td.ac{white-space:nowrap}
+a.ic,button.ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);text-decoration:none;font-size:15px;margin-right:3px;padding:0}
+a.ic.wa{background:var(--green);border-color:var(--green)}
+.tabs{overflow-x:auto}.tabs button{flex:1 0 auto;white-space:nowrap;padding:10px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dg .item{margin:0}
+.dc{cursor:pointer;transition:transform .1s}.dc:active{transform:scale(.98)}
+.big{font-size:22px;font-weight:800;line-height:1.2}
+.item{border-radius:14px}.tabs button{border-radius:999px}
+body{background:linear-gradient(180deg,#dfeaff 0,var(--bg) 300px) no-repeat,var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(180deg,#14284d 0,var(--bg) 300px) no-repeat,var(--bg)}}
+.sum{display:none}
+.sheet{display:none}
+.sheet.show{display:block;position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;z-index:50;border-radius:18px 18px 0 0;margin:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.3);background:var(--card)}
+form.sheet.show{display:grid}
+#bd{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}#bd.show{display:block}
+#fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:34px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:30;padding:0}
+#fm{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:35;display:none}
+#fm button{display:block;margin-top:8px;padding:12px 16px;border:0;border-radius:12px;background:var(--card);color:var(--text);font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.3);width:100%;text-align:left}
+.lg{margin-left:auto;display:flex;gap:2px;background:rgba(255,255,255,.2);border-radius:999px;padding:2px}.lg button{border:0;background:none;color:#fff;font-size:12px;padding:5px 8px;border-radius:999px}.lg button.on{background:#fff;color:#0a2f78;font-weight:700}
+</style>
+</head>
+<body>
+<div id="toast" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#222;color:#fff;padding:12px 14px;border-radius:10px;z-index:99;text-align:center;font-size:14px"></div>
+<div id="bd" onclick="sheetOn=false;fmOn=false;render()"></div>
+<div id="fm"><button onclick="addNew('payments')">💰 नवे पेमेंट</button><button onclick="addNew('leads')">🧲 नवी लीड</button><button onclick="addNew('workers')">👷 नवा कामगार</button><button onclick="addNew('sup')">🧱 नवा सप्लायर</button></div>
+<button id="fab" onclick="fab()">+</button>
+<div class="wrap">
+<div class="hdr"><img src="data:image/jpeg;base64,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" alt="NET SQUARE"><div><div class="ttl">NET SQUARE</div><div class="sub">पेंडिंग पेमेंट · लीड्स · कामगार</div></div><span class="lg"><button id="lmr" onclick="setLang('mr')">म</button><button id="lhi" onclick="setLang('hi')">हि</button><button id="len" onclick="setLang('en')">EN</button></span><button onclick="bkToggle()" title="बॅकअप" style="margin-left:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:17px;padding:0">💾</button></div>
+<div id="bkp" class="item" style="display:none;margin-bottom:12px"><div class="top"><span class="name">⚙️ बॅकअप आणि दिवाळी वर्ष</span><button class="mini" onclick="bkToggle()">✕</button></div><textarea id="bk" rows="2" style="width:100%;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)" placeholder="बॅकअप मजकूर इथे दिसेल / इथे पेस्ट करा"></textarea><div class="acts"><button onclick="bkMake()">📤 बॅकअप घ्या</button><button onclick="bkLoad()">📥 परत आणा</button></div><div id="fyp"></div></div>
+<div class="sum">
+<div><b id="sLate" style="color:var(--red)">0</b><span>उशीर झालेले</span></div>
+<div><b id="sToday" style="color:var(--amber)">0</b><span>आज</span></div>
+<div><b id="sAll">0</b><span>एकूण पेंडिंग</span></div>
+</div>
+<div class="tabs">
+<button id="tD" class="on">📊 डॅशबोर्ड</button>
+<button id="tP">💰 पेमेंट</button>
+<button id="tL">🧲 लीड्स</button>
+<button id="tW">👷 कामगार</button>
+<button id="tS">🧱 खरेदी</button>
+</div>
+<form id="f" class="sheet"><button type="button" class="mini" onclick="sheetOn=false;render()">✕ बंद करा</button>
+<button type="button" class="add" id="pick" style="background:var(--green)">📇 फोनमधून कॉन्टॅक्ट निवडा</button>
+<input id="name" placeholder="नाव" required>
+<input id="phone" placeholder="मोबाईल नंबर" inputmode="tel">
+<input id="amount" placeholder="रक्कम (₹)" inputmode="numeric">
+<input id="note" placeholder="कोणत्या कामाचे? (उदा. वेबसाइट डिझाइन)">
+<label class="meta">देय तारीख (केव्हापासून पेंडिंग) / फॉलो-अप तारीख</label>
+<input id="date" type="date" required>
+<button class="add" type="submit">➕ जोडा</button>
+</form>
+<form id="wf" class="sheet"><button type="button" class="mini" onclick="sheetOn=false;render()">✕ बंद करा</button>
+<input id="wname" placeholder="कामगाराचे नाव" required>
+<input id="wrate" placeholder="रोजची मजुरी (₹)" inputmode="numeric" required>
+<button class="add" type="submit">➕ कामगार जोडा</button>
+</form>
+<div id="list"></div>
+</div>
+<script>
+window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssText="background:#fde8e8;color:#b00020;padding:10px;font-size:12px;margin:8px";d.textContent="⚠️ Error: "+m+" (line "+l+")";document.body.insertBefore(d,document.body.firstChild)};
+var KEY="pending-tracker-v1",tab="dash",S={payments:[],leads:[]};
+try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+var pend=null,pt,tt;
+function num(v){return Number(String(v==null?"":v).replace(/[०-९]/g,function(c){return c.charCodeAt(0)-2406}).replace(/[^0-9.\-]/g,""))}
+function toast(m){var t=$("toast");t.textContent=trs(m);t.style.display="block";clearTimeout(tt);tt=setTimeout(function(){t.style.display="none"},3000)}
+function sure(k,fn){if(pend==k){clearTimeout(pt);pend=null;$("toast").style.display="none";fn();return}pend=k;toast("खात्री आहे? पुन्हा एकदा दाबा");pt=setTimeout(function(){pend=null},3000)}
+S.workers=S.workers||[];S.sup=S.sup||[];S.fy=S.fy||["2025-10-21","2026-11-08","2027-10-29"];
+function fyOf(d){var r="";S.fy.slice().sort().forEach(function(s){if(s<=d)r=s});return r}
+function fyLabel(s){if(!s)return"आधीचे";var n=S.fy.slice().sort(),e=n[n.indexOf(s)+1];return"दिवाळी "+s.slice(0,4)+(e?" ते "+e.slice(0,4):" पासून")}
+var curFY=fyOf(ymd(new Date()));
+function inFY(k){return fyOf(k)==curFY}
+function fyUI(){var f=S.fy.slice().sort();$("fyp").innerHTML='<div class="meta" style="margin-top:8px">दिवाळी (हिशोब वर्ष सुरू) तारखा:</div>'+f.map(function(s){return '<span class="meta" style="margin-right:6px">'+fd(s)+' <button class="mini" style="padding:2px 8px;min-height:26px" onclick="fyDel(\''+s+'\')">✕</button></span>'}).join("")+'<div style="display:flex;gap:6px;margin-top:6px"><input type="date" id="fyd"><button class="add" style="padding:0 12px" onclick="fyAdd()">➕</button></div>'}
+function fyAdd(){var v=$("fyd").value;if(!v)return;if(S.fy.indexOf(v)<0)S.fy.push(v);S.fy.sort();curFY=fyOf(ymd(new Date()));save();render();fyUI()}
+function fyDel(s){sure("fy"+s,function(){S.fy=S.fy.filter(function(x){return x!=s});curFY=fyOf(ymd(new Date()));save();render();fyUI()})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ymd(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function fd(d){return d.slice(8)+"-"+d.slice(5,7)+"-"+d.slice(0,4)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(i){return document.getElementById(i)}
+function wa(it){
+var p=(it.phone||"").replace(/\D/g,"");if(!p)return"";if(p.length==10)p="91"+p;
+var n=Math.round((new Date(ymd(new Date())+"T00:00:00")-new Date(it.date+"T00:00:00"))/86400000);
+var w=it.note?it.note+" या कामाचे ":"";
+var when=n>0?it.date+" पासून ("+n+" दिवस) बाकी आहे":it.date+" रोजी देय आहे";
+var t=tab=="payments"?"नमस्कार "+it.name+", तुमचे "+w+(it.amount?"₹"+it.amount+" ":"")+"पेमेंट "+when+". कृपया लवकर करावे. धन्यवाद.\n\n— NET SQUARE"
+:"नमस्कार "+it.name+", आपण "+(it.note?it.note+" बद्दल ":"")+"आमच्याकडे चौकशी केली होती. पुढे कधी बोलू शकतो?\n\n— NET SQUARE";
+return"https://wa.me/"+p+"?text="+encodeURIComponent(t)}
+function render(){
+var td=ymd(new Date()),late=0,today=0,all=0;
+["payments","leads"].forEach(function(k){S[k].forEach(function(it){if(it.done)return;all++;if(it.date<td)late++;else if(it.date==td)today++})});
+$("sLate").textContent=late;$("sToday").textContent=today;$("sAll").textContent=all;
+$("amount").style.display=tab=="payments"?"":"none";
+$("tP").className=tab=="payments"?"on":"";$("tL").className=tab=="leads"?"on":"";$("tW").className=tab=="workers"?"on":"";$("tD").className=tab=="dash"?"on":"";$("tS").className=tab=="sup"?"on":"";
+var isW=tab=="workers",isD=tab=="dash";if(tab!=lastTab){sheetOn=false;fmOn=false;lastTab=tab}
+$("f").style.display="";$("f").className=(sheetOn&&(tab=="payments"||(tab=="leads"&&curL<0)))?"sheet show":"sheet";
+$("bd").className=(sheetOn||fmOn)?"show":"";$("fab").style.display=sheetOn?"none":"";$("fm").style.display=fmOn?"block":"none";$("wf").style.display="";$("wf").className=(sheetOn&&isW&&curW<0)?"sheet show":"sheet";
+if(isD){renderD();return}
+if(tab=="sup"){renderS();return}
+if(tab=="leads"&&curL>=0){renderL();return}
+if(isW){renderW();return}
+var a=S[tab].map(function(x,i){return{x:x,i:i}}).filter(function(o){return!o.x.done}).sort(function(a,b){return a.x.date<b.x.date?-1:1});
+if(!a.length){$("list").innerHTML='<div class="empty">काही पेंडिंग नाही 🎉</div>';return}
+var tot=0,P=tab=="payments";
+var rows=a.map(function(o,n){var it=o.x,c=it.date<td?"late":it.date==td?"today":"",tg=it.date<td?"⚠️ उशीर":it.date==td?"🔔 आज":"",l=wa(it);
+if(P)tot+=num(it.amount)||0;
+return '<tr class="'+c+'"><td>'+(n+1)+'</td><td><b>'+esc(it.name)+'</b></td><td>'+esc(it.note)+'</td>'+(P?'<td>₹'+esc(it.amount||0)+'</td>':'')+'<td>'+fd(it.date)+'</td><td class="st">'+tg+'</td>'+(P?'':'<td style="white-space:nowrap">'+dots(it)+'</td>')+'<td class="ac">'
++(l?'<a class="ic wa" href="'+l+'" target="_blank" rel="noopener">💬</a>':'')+(it.phone?'<a class="ic" href="tel:'+esc(it.phone)+'">📞</a>':'')
++(P?'':'<button class="mini" style="margin-right:3px;'+(it.fu&&it.fu[td]?'background:var(--green);color:#fff':'')+'" onclick="lopen('+o.i+')">'+(it.fu&&it.fu[td]?'आज ✔':'पाठपुरावा')+'</button>')+'<button class="ic" onclick="done('+o.i+')">✅</button><button class="ic" onclick="del('+o.i+')">🗑️</button></td></tr>'}).join("");
+$("list").innerHTML='<div class="xw"><table class="xl"><thead><tr><th>#</th><th>नाव</th><th>काम</th>'+(P?'<th>रक्कम</th>':'')+'<th>तारीख</th><th>स्थिती</th>'+(P?'':'<th>गेले ७ दिवस</th>')+'<th>कृती</th></tr></thead><tbody>'+rows+'</tbody>'
++(P?'<tfoot><tr><td colspan="3">एकूण पेंडिंग</td><td colspan="4">₹'+tot+'</td></tr></tfoot>':'')+'</table></div>'+(P?'':'<div class="meta" style="margin-top:6px"><span style="color:var(--green)">●</span> फॉलो-अप झाले · <span style="color:var(--red)">●</span> राहिले · <span style="color:var(--amber)">○</span> आज बाकी</div>')}
+function fup(i){var td=ymd(new Date()),it=S[tab][i];it.fu=it.fu||{};if(it.fu[td]){delete it.fu[td];toast("आजचे फॉलो-अप काढले")}else{it.fu[td]=true;toast("आजचे फॉलो-अप झाले ✅")}save();render()}
+function dots(it){var td=ymd(new Date()),c0=it.created||td,o="";
+for(var n=6;n>=0;n--){var dt=new Date();dt.setDate(dt.getDate()-n);var d=ymd(dt),f=it.fu&&it.fu[d];
+o+='<span title="'+d+'" style="margin-right:2px;color:'+(f?'var(--green)':d==td?'var(--amber)':d<c0?'var(--line)':'var(--red)')+'">'+(f?'●':d==td?'○':d<c0?'·':'●')+'</span>'}
+return o}
+var curL=-1,curS=-1,editP=-1,payP=-1;
+function lopen(i){curL=i;render();window.scrollTo(0,0)}
+function lg(i){var it=S.leads[i],td=ymd(new Date());it.log=it.log||[];it.log.push({d:td,n:$("lnote").value.trim()});it.fu=it.fu||{};it.fu[td]=true;it.date=$("lnext").value||it.date;sheetOn=false;save();render();toast("पाठपुरावा नोंदवला ✅")}
+function renderL(){var i=curL,it=S.leads[i];if(!it){curL=-1;render();return}
+var td=ymd(new Date()),L2=(it.log||[]).slice().reverse();
+var rows=L2.map(function(e){return '<tr><td>'+fd(e.d)+'</td><td>'+esc(e.n||'-')+'</td></tr>'}).join("");
+$("list").innerHTML='<button class="mini" onclick="curL=-1;render()" style="margin-bottom:10px">← मागे</button>'
++'<div class="item"><div class="name">🧲 लीड तपशील (बदल करता येतो)</div>'
++'<label class="meta">नाव</label><input value="'+esc(it.name)+'" onchange="S.leads['+i+'].name=this.value;save()">'
++'<label class="meta">मोबाईल</label><input value="'+esc(it.phone)+'" inputmode="tel" onchange="S.leads['+i+'].phone=this.value;save()">'
++'<label class="meta">काम / चौकशी</label><input value="'+esc(it.note)+'" onchange="S.leads['+i+'].note=this.value;save()">'
++'<div class="meta" style="margin-top:6px">आजचा पाठपुरावा: <b>'+(it.fu&&it.fu[td]?'✅ झाला':'⏳ बाकी')+'</b></div></div>'
++'<div class="item sheet'+(sheetOn?' show':'')+'"><div class="name">📞 पाठपुरावा नोंदवा</div><label class="meta">काय बोलणे झाले?</label><input id="lnote" placeholder="उदा. उद्या कोटेशन पाठवतो">'
++'<label class="meta">पुढचा पाठपुरावा कधी?</label><input id="lnext" type="date" value="'+it.date+'"><button class="add" style="width:100%;margin-top:8px" onclick="lg('+i+')">✅ नोंदवा</button></div>'
++'<div class="item"><div class="name">📋 पाठपुराव्याची नोंद ('+L2.length+')</div>'+(rows?'<div class="xw"><table class="xl"><thead><tr><th>तारीख</th><th>नोंद</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">अजून नोंद नाही</div>')+'</div>'}
+function sT(s){var t=0,p=0;s.items.forEach(function(x){t+=x.total;x.pays.forEach(function(y){p+=y.amt})});return[t,p,t-p]}
+function sopen(i){curS=i;editP=-1;payP=-1;render();window.scrollTo(0,0)}
+function sadd(){var n=$("sn").value.trim();if(!n)return;S.sup.push({name:n,phone:$("sp").value.trim(),items:[]});sheetOn=false;save();render()}
+function ssave(i){var s=S.sup[i],g=function(k){return $(k).value.trim()};
+var o={date:g("pd")||ymd(new Date()),material:g("pm"),qty:g("pq"),site:g("ps"),total:num(g("pt"))||0};
+if(editP>=0){Object.assign(s.items[editP],o)}else{o.pays=[];var pn=num(g("pn"))||0;if(pn>0)o.pays.push({date:o.date,amt:pn});s.items.push(o)}
+editP=-1;sheetOn=false;save();render();toast("सेव्ह झाले ✅")}
+function sedit(i,j){editP=j;payP=-1;sheetOn=true;render();$("pform").scrollIntoView()}
+function sdel(i,j){sure("p"+i+"_"+j,function(){S.sup[i].items.splice(j,1);editP=-1;save();render()})}
+function spay(i,j){payP=j;editP=-1;sheetOn=true;render();$("pform").scrollIntoView()}
+function spsave(i){var a=num($("pa").value)||0;if(a<=0)return;S.sup[i].items[payP].pays.push({date:$("pdt").value||ymd(new Date()),amt:a});payP=-1;sheetOn=false;save();render();toast("पेमेंट नोंदवले ✅")}
+function renderS(){
+if(curS<0||!S.sup[curS]){curS=-1;var T=[0,0,0];
+var rr=S.sup.map(function(s,i){var t=sT(s);T[0]+=t[0];T[1]+=t[1];T[2]+=t[2];return '<tr onclick="sopen('+i+')" style="cursor:pointer"><td>'+(i+1)+'</td><td><b>'+esc(s.name)+' ›</b></td><td>₹'+t[0]+'</td><td>₹'+t[1]+'</td><td style="color:var(--red)"><b>₹'+t[2]+'</b></td></tr>'}).join("");
+$("list").innerHTML='<div class="item sheet'+(sheetOn?' show':'')+'"><div class="name">➕ नवा सप्लायर</div><input id="sn" placeholder="सप्लायरचे नाव"><input id="sp" placeholder="मोबाईल" inputmode="tel" style="margin-top:6px"><button class="add" style="width:100%;margin-top:8px" onclick="sadd()">➕ जोडा</button></div>'
++(S.sup.length?'<div class="xw"><table class="xl"><thead><tr><th>#</th><th>सप्लायर</th><th>खरेदी</th><th>भरले</th><th>बाकी</th></tr></thead><tbody>'+rr+'</tbody><tfoot><tr><td colspan="2">एकूण</td><td>₹'+T[0]+'</td><td>₹'+T[1]+'</td><td>₹'+T[2]+'</td></tr></tfoot></table></div><div class="meta" style="margin-top:6px">सप्लायरचे नाव दाबून खरेदीचा तपशील बघा</div>':'');return}
+var i=curS,s=S.sup[i],t=sT(s),td=ymd(new Date()),ed=editP>=0?s.items[editP]:null;
+var ms={},ss={};S.sup.forEach(function(x){x.items.forEach(function(y){if(y.material)ms[y.material]=1;if(y.site)ss[y.site]=1})});
+S.workers.forEach(function(w){for(var k in w.days){var o=wo(w.days[k]);if(o.s)ss[o.s]=1}});
+var opt=function(m){return Object.keys(m).map(function(n){return '<option value="'+esc(n)+'">'}).join("")};
+var rows=s.items.map(function(x,j){var p=0;x.pays.forEach(function(y){p+=y.amt});var du=x.total-p,dy=Math.round((new Date(td+"T00:00:00")-new Date(x.date+"T00:00:00"))/864e5);
+return '<tr><td>'+(j+1)+'</td><td>'+fd(x.date)+'</td><td><b>'+esc(x.material)+'</b></td><td>'+esc(x.qty)+'</td><td>'+esc(x.site||'-')+'</td><td>₹'+x.total+'</td><td>₹'+p+'</td><td style="color:'+(du>0?'var(--red)':'var(--green)')+'"><b>₹'+du+'</b></td><td>'+(du>0?dy+' दिवस':'✔')+'</td><td class="ac"><button class="ic" onclick="spay('+i+','+j+')">💰</button><button class="ic" onclick="sedit('+i+','+j+')">✏️</button><button class="ic" onclick="sdel('+i+','+j+')">🗑️</button></td></tr>'}).join("");
+var form=payP>=0?'<div class="item sheet'+(sheetOn?' show':'')+'" id="pform"><div class="name">💰 पेमेंट — '+esc(s.items[payP].material)+'</div><input id="pa" inputmode="numeric" placeholder="रक्कम ₹"><input id="pdt" type="date" value="'+td+'" style="margin-top:6px"><div class="acts"><button onclick="spsave('+i+')">✅ नोंदवा</button><button onclick="payP=-1;sheetOn=false;render()">रद्द</button></div></div>'
+:'<div class="item sheet'+(sheetOn?' show':'')+'" id="pform"><div class="name">'+(ed?'✏️ खरेदी दुरुस्त करा':'➕ नवी खरेदी')+'</div><label class="meta">तारीख</label><input id="pd" type="date" value="'+(ed?ed.date:td)+'">'
++'<input id="pm" list="mats" placeholder="मटेरियल (उदा. सिमेंट)" value="'+esc(ed?ed.material:'')+'" style="margin-top:6px">'
++'<input id="pq" placeholder="प्रमाण (उदा. 50 बॅग)" value="'+esc(ed?ed.qty:'')+'" style="margin-top:6px">'
++'<input id="ps" list="msites" placeholder="साईटचे नाव" value="'+esc(ed?ed.site:'')+'" style="margin-top:6px">'
++'<input id="pt" inputmode="numeric" placeholder="एकूण रक्कम ₹" value="'+(ed?ed.total:'')+'" style="margin-top:6px">'
++(ed?'':'<input id="pn" inputmode="numeric" placeholder="आता भरलेली रक्कम ₹ (असल्यास)" style="margin-top:6px">')
++'<button class="add" style="width:100%;margin-top:8px" onclick="ssave('+i+')">💾 '+(ed?'अपडेट':'सेव्ह')+'</button>'+(ed?'<button class="mini" style="width:100%;margin-top:6px" onclick="editP=-1;sheetOn=false;render()">रद्द</button>':'')+'</div>';
+$("list").innerHTML='<datalist id="mats">'+opt(ms)+'</datalist><datalist id="msites">'+opt(ss)+'</datalist>'
++'<button class="mini" onclick="curS=-1;editP=-1;payP=-1;render()" style="margin-bottom:10px">← मागे</button>'
++'<div class="item"><div class="name">🏭 सप्लायर (बदल करता येतो)</div><input value="'+esc(s.name)+'" onchange="S.sup['+i+'].name=this.value;save()"><input value="'+esc(s.phone)+'" inputmode="tel" style="margin-top:6px" onchange="S.sup['+i+'].phone=this.value;save()">'+(s.phone?'<div class="acts"><a href="tel:'+esc(s.phone)+'">📞 कॉल</a></div>':'')+'</div>'
++(rows?'<div class="xw"><table class="xl"><thead><tr><th>#</th><th>तारीख</th><th>मटेरियल</th><th>प्रमाण</th><th>साईट</th><th>एकूण</th><th>भरले</th><th>बाकी</th><th>किती दिवस</th><th></th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="5">एकूण</td><td>₹'+t[0]+'</td><td>₹'+t[1]+'</td><td colspan="3">₹'+t[2]+'</td></tr></tfoot></table></div>':'<div class="empty">अजून खरेदी नाही</div>')
++form}
+function done(i){S[tab][i].done=true;save();render()}
+function del(i){sure("d"+tab+i,function(){S[tab].splice(i,1);save();render()})}
+$("tP").onclick=function(){tab="payments";render()};
+$("tL").onclick=function(){tab="leads";curL=-1;render()};
+$("tS").onclick=function(){tab="sup";curS=-1;render()};
+$("tW").onclick=function(){tab="workers";curW=-1;render()};
+$("tD").onclick=function(){tab="dash";render()};
+
+$("wf").onsubmit=function(e){e.preventDefault();
+S.workers.push({name:$("wname").value.trim(),rate:num($("wrate").value),days:{}});
+save();$("wname").value="";$("wrate").value="";sheetOn=false;render()};
+function wadv(w,ym){var s=0;(w.adv||[]).forEach(function(a){if(a.date.slice(0,7)==ym)s+=a.amt});return s}
+function wadd(i){var n=num($("av"+i).value);if(!(n>0))return;var w=S.workers[i];w.adv=w.adv||[];w.adv.push({date:selD,amt:n});save();render()}
+function wadel(i,j){S.workers[i].adv.splice(j,1);save();render()}
+function bkToggle(){fyUI();var p=$("bkp");p.style.display=p.style.display=="none"?"block":"none"}
+function bkMake(){var j=JSON.stringify(S);$("bk").value=j;try{navigator.clipboard.writeText(j).then(function(){toast("बॅकअप कॉपी झाला ✅ कुठेतरी सेव्ह करून ठेवा")},function(){toast("वरील मजकूर निवडून कॉपी करा")})}catch(e){toast("वरील मजकूर निवडून कॉपी करा")}}
+function bkLoad(){sure("bk",function(){try{var d=JSON.parse($("bk").value);if(!d||typeof d!="object")throw 0;S.payments=d.payments||[];S.leads=d.leads||[];S.workers=d.workers||[];S.sup=d.sup||[];S.fy=d.fy||S.fy;S.siteLast=d.siteLast||{};S.lastSite=d.lastSite||"";save();render();toast("डेटा परत आला ✅")}catch(e){toast("बॅकअप मजकूर बरोबर नाही")}})}
+var sheetOn=false,fmOn=false,lastTab="dash";
+function fab(){if(tab=="dash"){fmOn=!fmOn}else{sheetOn=true}render()}
+function addNew(t){tab=t;lastTab=t;curL=-1;curW=-1;curS=-1;fmOn=false;sheetOn=true;render();window.scrollTo(0,0)}
+function go(t){sheetOn=false;fmOn=false;tab=t;curL=-1;curS=-1;curW=-1;render();window.scrollTo(0,0)}
+var MN=["जाने","फेब्रु","मार्च","एप्रिल","मे","जून","जुलै","ऑग","सप्टें","ऑक्टो","नोव्हें","डिसें"];
+function renderD(){
+var td=ymd(new Date()),ym=td.slice(0,7),y=td.slice(0,4);
+var A=0;S.payments.forEach(function(x){if(!x.done&&inFY(x.date))A+=num(x.amount)||0});
+var B=0;S.sup.forEach(function(s){s.items.forEach(function(x){if(inFY(x.date)){var p=0;x.pays.forEach(function(y){p+=y.amt});B+=x.total-p}})});
+var C=0;S.workers.forEach(function(w){for(var k in w.days){if(inFY(k)){var o=wo(w.days[k]);C+=o.w+o.a}}(w.adv||[]).forEach(function(a){if(inFY(a.date))C-=a.amt})});C=Math.max(0,C);
+var seg=[{l:"💰 येणे — पेंडिंग पेमेंट",v:A,c:"var(--green)",g:"payments"},{l:"🧱 सप्लायरचे देणे",v:B,c:"var(--red)",g:"sup"},{l:"👷 कामगार मजुरी (उचल वजा)",v:C,c:"var(--amber)",g:"workers"}];
+var T=A+B+C,R=70,CI=2*Math.PI*R,off=0,arcs="";
+if(T>0)seg.forEach(function(s){if(s.v>0){var len=s.v/T*CI;arcs+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke-width="30" style="stroke:'+s.c+';cursor:pointer" stroke-dasharray="'+len+' '+(CI-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 100 100)" onclick="go(\''+s.g+'\')"/>';off+=len}});
+var svg='<svg viewBox="0 0 200 200" style="width:min(80vw,300px);display:block;margin:6px auto"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke-width="30" style="stroke:var(--line)"/>'+arcs
++'<text x="100" y="90" text-anchor="middle" font-size="11" style="fill:var(--muted)">येणे</text><text x="100" y="108" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--green)">₹'+A+'</text><text x="100" y="126" text-anchor="middle" font-size="11" style="fill:var(--muted)">देणे ₹'+(B+C)+'</text></svg>';
+$("list").innerHTML='<div class="item" style="text-align:center"><div class="name">📊 हिशोब वर्ष (दिवाळी ते दिवाळी)</div><select style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)" onchange="curFY=this.value;render()">'+S.fy.slice().sort().map(function(f){return '<option value="'+f+'"'+(f==curFY?' selected':'')+'>'+fyLabel(f)+'</option>'}).join("")+'</select>'+svg+(T>0?'':'<div class="meta">काही बाकी नाही 🎉</div>')+'</div>'
++seg.map(function(s){return '<div class="item dc" onclick="go(\''+s.g+'\')" style="border-left-color:'+s.c+'"><div class="top"><span>'+s.l+' ›</span><b>₹'+s.v+'</b></div></div>'}).join("")}
+var openW={};
+function wdays(i,w,ym){
+var ks=Object.keys(w.days).filter(function(k){return k.slice(0,7)==ym}).sort().reverse();
+if(!ks.length)return'';
+return '<details style="margin-top:6px"'+(openW[i]===false?'':' open')+' ontoggle="openW['+i+']=this.open"><summary class="meta">📅 दिवसवार नोंदी ('+ks.length+')</summary>'
++ks.map(function(k){var o=wo(w.days[k]);
+return '<div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap"><input type="date" value="'+k+'" style="width:auto" onchange="wmove('+i+',\''+k+'\',this.value)">'
++'<span class="meta" style="flex:1">'+(o.s?'📍'+esc(o.s)+' · ':'')+'₹'+o.w+(o.a?' + ₹'+o.a:'')+'</span>'
++'<button onclick="wedit('+i+',\''+k+'\')" style="padding:10px 12px;min-height:40px">✏️</button><button onclick="wdday('+i+',\''+k+'\')" style="padding:10px 12px;min-height:40px">🗑️</button></div>'}).join("")+'</details>'}
+function wmove(i,o,n){if(!n||n==o)return;var D=S.workers[i].days;if(D[n])toast("त्या तारखेची आधीची नोंद बदलली");
+D[n]=D[o];delete D[o];save();render()}
+function wedit(i,k){selD=k;sheetOn=true;render();$("wform").scrollIntoView()}
+function wdday(i,k){sure("x"+i+k,function(){delete S.workers[i].days[k];save();render()})}
+function wo(v){return typeof v=="number"?{w:v,a:0}:v}
+function wtot(w,ym,y){var m=0,md=0,yr=0,ma=0;for(var k in w.days){var o=wo(w.days[k]),v=o.w+o.a;if(inFY(k))yr+=v;if(k.slice(0,7)==ym){m+=v;ma+=o.a;md++}}return[m,md,yr,ma]}
+function siteFill(i){var s=$("ws"+i).value.trim();if(!s)return;var b=(S.siteLast||{})[s];
+if(!b){var bk="";S.workers.forEach(function(w){for(var k in w.days){var o=wo(w.days[k]);if(o.s==s&&k>=bk){bk=k;b={w:o.w,a:o.a,d:k}}}})}
+if(!b)return;var ch=false;
+if(b.d&&b.d!=selD){selD=b.d;curM=selD.slice(0,7);sheetOn=true;render();$("ws"+i).value=s;ch=true}
+var ww=$("ww"+i),wa=$("wa"+i),wd=$("wdn");
+if(ww.value!=b.w||wa.value!=(b.a||""))ch=true;
+ww.value=b.w;wa.value=b.a||"";if(wd&&b.n>1)wd.value=b.n;
+if(ch)toast("साईटची मागची माहिती भरली ✅")}
+function wsave(i){var d=selD,w=S.workers[i],nd=Math.min(366,Math.max(1,Math.round(num($("wdn")?$("wdn").value:1)||1)));
+var s=$("ws"+i).value.trim(),o={w:num($("ww"+i).value)||0,a:num($("wa"+i).value)||0,s:s},n=0,sk=nd>1&&$("wsun")&&$("wsun").checked;
+w.lastSite=s;S.lastSite=s;S.siteLast=S.siteLast||{};if(s)S.siteLast[s]={w:o.w,a:o.a,n:nd,d:d};
+var p=d.split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);
+for(var c=0;c<800&&n<nd;c++){if(!(sk&&dt.getDay()==0)){w.days[ymd(dt)]=Object.assign({},o);n++}dt.setDate(dt.getDate()+1)}
+curM=d.slice(0,7);sheetOn=false;save();render();toast(n>1?n+" दिवसांची नोंद सेव्ह झाली ✅":"सेव्ह झाले ✅")}
+function wabs(i){delete S.workers[i].days[selD];save();render()}
+function wdel(i){sure("w"+i,function(){S.workers.splice(i,1);curW=-1;save();render()})}
+var curW=-1,curM=ymd(new Date()).slice(0,7),selD=ymd(new Date());
+function wopen(i){curW=i;selD=ymd(new Date());curM=selD.slice(0,7);render();window.scrollTo(0,0)}
+function wback(){curW=-1;render();window.scrollTo(0,0)}
+var rng="all";
+function inR(k){return rng=="all"?true:rng=="fy"?inFY(k):k.slice(0,7)==curM}
+function wtr(w){var m=0,md=0,yr=0,ma=0;for(var k in w.days){var o=wo(w.days[k]),v=o.w+o.a;if(inFY(k))yr+=v;if(inR(k)){m+=v;ma+=o.a;md++}}return[m,md,yr,ma]}
+function wadvR(w){var s=0;(w.adv||[]).forEach(function(a){if(inR(a.date))s+=a.amt});return s}
+function renderW(){
+var ym=curM,y=ym.slice(0,4);
+var rb=function(k,t){return '<button class="mini" style="'+(rng==k?'background:var(--accent);color:#fff;border-color:var(--accent)':'')+'" onclick="rng=\''+k+'\';render()">'+t+'</button>'};
+var mp='<div class="acts" style="margin:0 0 8px">'+rb("all","सर्व (आजपर्यंत)")+rb("fy","दिवाळी वर्ष")+rb("month","महिना")+'</div>'
++(rng=="month"?'<input type="month" value="'+ym+'" onchange="curM=this.value||curM;render()">':'')
++(rng=="fy"?'<select style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)" onchange="curFY=this.value;render()">'+S.fy.slice().sort().map(function(f){return '<option value="'+f+'"'+(f==curFY?' selected':'')+'>'+fyLabel(f)+'</option>'}).join("")+'</select>':'');
+if(curW<0||!S.workers[curW]){curW=-1;
+if(!S.workers.length){$("list").innerHTML='<div class="empty">वर कामगार जोडा</div>';return}
+var TM=0;S.workers.forEach(function(w){TM+=wtr(w)[0]});
+var T=[0,0,0,0,0];
+var rr=S.workers.map(function(w,i){var t=wtr(w),av=wadvR(w);T[0]+=t[1];T[1]+=t[0]-t[3];T[2]+=t[3];T[3]+=av;T[4]+=t[0]-av;
+return '<tr onclick="wopen('+i+')" style="cursor:pointer"><td>'+(i+1)+'</td><td><b>'+esc(w.name)+' ›</b></td><td>'+t[1]+'</td><td>₹'+(t[0]-t[3])+'</td><td>₹'+t[3]+'</td><td>₹'+av+'</td><td><b>₹'+(t[0]-av)+'</b></td></tr>'}).join("");
+$("list").innerHTML=mp+'<div class="xw" style="margin-top:8px"><table class="xl"><thead><tr><th>#</th><th>कामगार</th><th>दिवस</th><th>मजुरी</th><th>भत्ता</th><th>उचल</th><th>निव्वळ</th></tr></thead><tbody>'+rr+'</tbody><tfoot><tr><td colspan="2">एकूण</td><td>'+T[0]+'</td><td>₹'+T[1]+'</td><td>₹'+T[2]+'</td><td>₹'+T[3]+'</td><td>₹'+T[4]+'</td></tr></tfoot></table></div><div class="meta" style="margin-top:6px">कामगाराचे नाव दाबून दिवसवार तपशील बघा</div>';return}
+var i=curW,w=S.workers[i],t=wtr(w),av=wadvR(w),c=w.days[selD]?wo(w.days[selD]):null;
+var ks=Object.keys(w.days).filter(inR).sort(),sW=0,sA=0;
+var ss={};S.workers.forEach(function(x){for(var k in x.days){var o=wo(x.days[k]);if(o.s)ss[o.s]=1}});
+var rows=ks.map(function(k,n){var o=wo(w.days[k]);sW+=o.w;sA+=o.a;
+return '<tr><td>'+(n+1)+'</td><td><input type="date" value="'+k+'" style="width:auto;padding:4px" onchange="wmove('+i+',\''+k+'\',this.value)"></td><td>'+(o.s?esc(o.s):'-')+'</td><td>₹'+o.w+'</td><td>'+(o.a?'₹'+o.a:'-')+'</td><td><b>₹'+(o.w+o.a)+'</b></td><td class="ac"><button class="ic" onclick="wedit('+i+',\''+k+'\')">✏️</button><button class="ic" onclick="wdday('+i+',\''+k+'\')">🗑️</button></td></tr>'}).join("");
+var al=(w.adv||[]).map(function(a,j){return inR(a.date)?'<span style="margin-right:8px">'+esc(a.date)+' ₹'+a.amt+' <button class="mini" style="color:var(--red)" onclick="wadel('+i+','+j+')">✕</button></span>':''}).join("");
+$("list").innerHTML='<datalist id="sites">'+Object.keys(ss).map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist>'
++'<button class="mini" onclick="wback()" style="margin-bottom:10px">← मागे</button>'
++'<div class="item"><div class="top"><span class="name" style="font-size:18px">👷 '+esc(w.name)+'</span><button class="mini" onclick="wdel('+i+')">🗑️</button></div><div class="meta">साधारण मजुरी ₹'+esc(w.rate)+'/दिवस</div></div>'
++mp
++'<div class="item" style="margin-top:8px"><div class="name">📅 हजर दिवस ('+ks.length+')</div>'+(rows?'<div class="xw"><table class="xl"><thead><tr><th>#</th><th>तारीख</th><th>साईट</th><th>मजुरी</th><th>भत्ता</th><th>एकूण</th><th></th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="3">एकूण ('+ks.length+' दिवस)</td><td>₹'+sW+'</td><td>₹'+sA+'</td><td colspan="2">₹'+(sW+sA)+'</td></tr></tfoot></table></div>':'<div class="empty">नोंद नाही</div>')
++'<div style="margin-top:10px;padding-top:8px;border-top:2px solid var(--text)"><div class="top"><b>एकूण रक्कम</b><b style="font-size:20px">₹'+(sW+sA)+'</b></div>'
++'<div class="meta">मजुरी ₹'+sW+' + भत्ता ₹'+sA+'</div>'
++'<div class="meta">उचल: ₹'+av+' · <b>निव्वळ देय: ₹'+(sW+sA-av)+'</b></div>'
++'<div class="meta">हिशोब वर्ष '+fyLabel(curFY)+' चा एकूण: ₹'+t[2]+'</div></div></div>'
++'<div class="item sheet'+(sheetOn?' show':'')+'" id="wform"><div class="name">➕ नोंद करा / दुरुस्त करा</div>'
++'<label class="meta">तारीख</label><input type="date" value="'+selD+'" onchange="selD=this.value||selD;curM=selD.slice(0,7);render()">'
++'<label class="meta">किती दिवस (एकाच साईटवर अनेक दिवस असतील तर)</label><input id="wdn" inputmode="numeric" placeholder="1">'
++'<label class="meta" style="display:flex;align-items:center;gap:6px;margin-top:4px"><input type="checkbox" id="wsun" style="width:auto"> रविवार सोडा</label>'
++'<div class="meta">वरील तारखेपासून तेवढ्या दिवसांना सारखीच मजुरी, भत्ता आणि साईट नोंदली जाते.</div>'
++'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><div><label class="meta">मजुरी ₹</label><input id="ww'+i+'" inputmode="numeric" value="'+(c?c.w:esc(w.rate))+'"></div>'
++'<div><label class="meta">एक्स्ट्रा भत्ता ₹</label><input id="wa'+i+'" inputmode="numeric" placeholder="0" value="'+(c&&c.a?c.a:'')+'"></div></div>'
++'<div style="margin-top:6px"><label class="meta">साईटचे नाव</label><input id="ws'+i+'" list="sites" oninput="siteFill('+i+')" placeholder="उदा. शिंदे बंगला" value="'+esc(c&&c.s?c.s:(w.lastSite||S.lastSite||''))+'"></div>'
++'<div class="acts"><button onclick="wsave('+i+')">✅ हजर / सेव्ह</button><button onclick="wabs('+i+')">❌ गैरहजर</button></div></div>'
++'<div class="item"><div class="name">💸 उचल (ऍडव्हान्स)</div>'
++'<div style="display:flex;gap:6px;margin-top:6px"><input id="av'+i+'" inputmode="numeric" placeholder="उचल ₹ (वरील तारखेची)"><button class="add" style="padding:0 12px;white-space:nowrap" onclick="wadd('+i+')">➕ उचल</button></div>'
++'<div class="meta" style="margin-top:6px">'+al+'</div></div>'}
+$("f").onsubmit=function(e){e.preventDefault();
+S[tab].push({name:$("name").value.trim(),phone:$("phone").value.trim(),amount:$("amount").value.trim(),note:$("note").value.trim(),date:$("date").value,created:ymd(new Date()),done:false});
+save();["name","phone","amount","note"].forEach(function(i){$(i).value=""});sheetOn=false;render()};
+$("pick").onclick=async function(){
+try{
+if(!("contacts" in navigator)){toast("ही सुविधा इथे चालत नाही. Android वर Chrome मध्ये पेज उघडा, किंवा नंबर हाताने टाका.");return}
+var c=await navigator.contacts.select(["name","tel"],{multiple:false});
+if(c&&c.length){
+if(c[0].name&&c[0].name[0])$("name").value=c[0].name[0];
+if(c[0].tel&&c[0].tel[0])$("phone").value=c[0].tel[0]
+}
+}catch(e){toast("कॉन्टॅक्ट निवडता आले नाही. नंबर हाताने टाका.")}
+};
+$("date").value=ymd(new Date());
+var LANG="mr";try{LANG=localStorage.getItem("lang-v1")||"mr"}catch(e){}
+var DM={},DK=[];["वरील तारखेपासून तेवढ्या दिवसांना सारखीच मजुरी, भत्ता आणि साईट नोंदली जाते=ऊपर की तारीख से उतने दिनों के लिए समान मजदूरी, भत्ता और साइट दर्ज होती है=The same wage, allowance and site are recorded for that many days from the date above", "कामगाराचे नाव दाबून दिवसवार तपशील बघा=कामगार का नाम दबाकर दिनवार विवरण देखें=Tap a worker's name to see day-wise details", "सप्लायरचे नाव दाबून खरेदीचा तपशील बघा=सप्लायर का नाम दबाकर खरीद का विवरण देखें=Tap a supplier's name to see purchase details", "एकाच साईटवर अनेक दिवस असतील तर=एक ही साइट पर कई दिन हों तो=if several days on the same site", "त्या तारखेची आधीची नोंद बदलली=उस तारीख की पहले की प्रविष्टि बदल दी=Earlier entry for that date replaced", "वरील मजकूर निवडून कॉपी करा=ऊपर का टेक्स्ट चुनकर कॉपी करें=Select the text above and copy it", "Android वर Chrome मध्ये पेज उघडा=Android पर Chrome में पेज खोलें=open the page in Chrome on Android", "कॉन्टॅक्ट निवडता आले नाही=कॉन्टैक्ट नहीं चुन सके=Could not pick contact", "दिवसांची नोंद सेव्ह झाली=दिनों की प्रविष्टि सेव हुई=days' entries saved", "कुठेतरी सेव्ह करून ठेवा=कहीं सेव करके रखें=save it somewhere", "फोनमधून कॉन्टॅक्ट निवडा=फोन से कॉन्टैक्ट चुनें=Pick contact from phone", "ही सुविधा इथे चालत नाही=यह सुविधा यहाँ नहीं चलती=This feature does not work here", "किंवा नंबर हाताने टाका=या नंबर हाथ से डालें=or type the number", "नंबर हाताने टाका=नंबर हाथ से डालें=type the number", "बॅकअप मजकूर बरोबर नाही=बैकअप टेक्स्ट सही नहीं है=Backup text is not valid", "बॅकअप आणि दिवाळी वर्ष=बैकअप और दिवाली वर्ष=Backup & Diwali year", "बॅकअप मजकूर इथे दिसेल=बैकअप टेक्स्ट यहाँ दिखेगा=Backup text appears here", "इथे पेस्ट करा=यहाँ पेस्ट करें=paste here", "या महिन्याचे निव्वळ=इस महीने का शुद्ध=this month's net", "या महिन्याची=इस महीने की=this month's", "उद्या कोटेशन पाठवतो=कल कोटेशन भेजता हूँ=Will send the quotation tomorrow", "पुढचा पाठपुरावा कधी=अगला फॉलो-अप कब=When is the next follow-up", "केव्हापासून पेंडिंग=कब से पेंडिंग=pending since", "पाठपुराव्याची नोंद=फॉलो-अप का रिकॉर्ड=Follow-up log", "काही पेंडिंग नाही=कुछ पेंडिंग नहीं=Nothing pending", "पाठपुरावा नोंदवला=फॉलो-अप दर्ज किया=Follow-up recorded", "खरेदी दुरुस्त करा=खरीद सुधारें=Edit purchase", "आता भरलेली रक्कम=अभी भरी गई रकम=Amount paid now", "पाठपुरावा नोंदवा=फॉलो-अप दर्ज करें=Record follow-up", "पुन्हा एकदा दाबा=एक बार फिर दबाएँ=press once more", "बॅकअप कॉपी झाला=बैकअप कॉपी हो गया=Backup copied", "अजून खरेदी नाही=अभी तक खरीद नहीं=No purchases yet", "एक्स्ट्रा भत्ता=एक्स्ट्रा भत्ता=Extra allowance", "हिशोब वर्ष सुरू=हिसाब वर्ष शुरू=Accounting year start", "कोणत्या कामाचे=किस काम का=For which work", "वर कामगार जोडा=ऊपर कामगार जोड़ें=Add a worker above", "पेमेंट नोंदवले=पेमेंट दर्ज किया=Payment recorded", "अजून नोंद नाही=अभी तक कोई प्रविष्टि नहीं=No entries yet", "सप्लायरचे देणे=सप्लायर का देना=Supplier dues", "काय बोलणे झाले=क्या बात हुई=What was discussed", "काही बाकी नाही=कुछ बाकी नहीं=Nothing pending", "वेबसाइट डिझाइन=वेबसाइट डिज़ाइन=Website design", "पेंडिंग पेमेंट=पेंडिंग पेमेंट=Pending payment", "आजचा पाठपुरावा=आज का फॉलो-अप=Today's follow-up", "आजचे फॉलो-अप=आज के फॉलो-अप=Today's follow-ups", "आजची स्थिती=आज की स्थिति=Today's status", "आजची मजुरी=आज की मजदूरी=Today's wage", "सप्लायरचे नाव=सप्लायर का नाम=Supplier name", "बदल करता येतो=बदला जा सकता है=editable", "दिवसवार नोंदी=दिनवार प्रविष्टियाँ=Day-wise entries", "कामगाराचे नाव=कामगार का नाम=Worker name", "एकूण पेंडिंग=कुल पेंडिंग=Total pending", "लीड्सचे=लीड्स के=leads'", "बाकी आहेत=बाकी हैं=pending", "साधारण मजुरी=सामान्य मजदूरी=Usual wage", "डेटा परत आला=डेटा वापस आ गया=Data restored", "मोबाईल नंबर=मोबाइल नंबर=Mobile number", "उशीर झालेले=देर हुए=Overdue", "दिवाळी वर्ष=दिवाली वर्ष=Diwali year", "गेले ७ दिवस=पिछले 7 दिन=Last 7 days", "रविवार सोडा=रविवार छोड़ें=Skip Sundays", "कामगार जोडा=कामगार जोड़ें=Add worker", "नवा सप्लायर=नया सप्लायर=New supplier", "रोजची मजुरी=रोज़ की मजदूरी=Daily wage", "दुरुस्त करा=सुधारें=Edit", "हिशोब वर्ष=हिसाब वर्ष=Accounting year", "एकूण रक्कम=कुल रकम=Total amount", "नवा कामगार=नया कामगार=New worker", "साईटचे नाव=साइट का नाम=Site name", "निव्वळ देय=शुद्ध देय=Net payable", "खात्री आहे=पक्का है=Are you sure", "बॅकअप घ्या=बैकअप लें=Take backup", "नवे पेमेंट=नया पेमेंट=New payment", "सेव्ह झाले=सेव हो गया=Saved", "लीड तपशील=लीड विवरण=Lead details", "किती दिवस=कितने दिन=How many days", "देय तारीख=देय तारीख=Due date", "ऍडव्हान्स=एडवांस=Advance", "नवी खरेदी=नई खरीद=New purchase", "नोंद नाही=कोई प्रविष्टि नहीं=No entry", "आजपर्यंत=आज तक=to date", "डॅशबोर्ड=डैशबोर्ड=Dashboard", "नोंद करा=दर्ज करें=Record", "हजर दिवस=उपस्थित दिन=Days present", "बाकी आहे=बाकी है=pending", "चा एकूण=का कुल=total", "बंद करा=बंद करें=Close", "परत आणा=वापस लाएँ=Restore", "असल्यास=यदि हो=if any", "नवी लीड=नई लीड=New lead", "आज बाकी=आज बाकी=Pending today", "फॉलो-अप=फॉलो-अप=Follow-up", "कॉन्टॅक्ट=कॉन्टैक्ट=Contact", "पाठपुरावा=फॉलो-अप=Follow-up", "मोबाईल=मोबाइल=Mobile", "स्थिती=स्थिति=Status", "गैरहजर=अनुपस्थित=Absent", "नोंदवा=दर्ज करें=Record", "प्रमाण=मात्रा=Quantity", "पेमेंट=पेमेंट=Payment", "निव्वळ=शुद्ध=Net", "दिवाळी=दिवाली=Diwali", "सिमेंट=सीमेंट=Cement", "राहिले=छूटे=Missed", "कामगार=कामगार=Workers", "रक्कम=रकम=Amount", "लीड्स=लीड्स=Leads", "भत्ता=भत्ता=Allowance", "आधीचे=पहले का=Earlier", "तारीख=तारीख=Date", "महिना=महीना=Month", "खरेदी=खरीद=Purchases", "तारखा=तारीखें=dates", "मजुरी=मजदूरी=Wage", "चौकशी=पूछताछ=Enquiry", "पासून=से=since", "अपडेट=अपडेट=Update", "सेव्ह=सेव=Save", "बॅकअप=बैकअप=Backup", "उशीर=देर=Late", "मागे=पीछे=Back", "देणे=देना=Payable", "रद्द=रद्द=Cancel", "कृती=कार्य=Action", "जोडा=जोड़ें=Add", "भरले=भरा=Paid", "साईट=साइट=Site", "एकूण=कुल=Total", "येणे=लेना=Receivable", "झाला=हुआ=done", "झाले=हुआ=done", "काढले=हटाया=removed", "बाकी=बाकी=Pending", "दिवस=दिन=Days", "सर्व=सभी=All", "नोंद=प्रविष्टि=Entry", "बॅग=बैग=bags", "उचल=उचल=Advance", "काम=काम=Work", "कॉल=कॉल=Call", "उदा=उदा.=e.g.", "हजर=उपस्थित=Present", "नाव=नाम=Name", "आज=आज=Today", "ते=तक=to", "मध्ये=में=in", "वर्ष=वर्ष=Year", "सुरू=शुरू=start", "आहेत=हैं=are", "सप्लायर=सप्लायर=Supplier","वजा=घटाकर=minus","साईटची मागची माहिती भरली=साइट की पिछली जानकारी भर दी=Filled with the site's previous details"].forEach(function(l){var r=l.split("=");if(r.length==3){DM[r[0]]=[r[1],r[2]];DK.push(r[0])}});
+DK.sort(function(a,b){return b.length-a.length});
+var LRE=null;try{LRE=new RegExp("([\\u0900-\\u097F]?)("+DK.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")(?![\\u0900-\\u097F])","g")}catch(e){}
+function trs(s){if(LANG=="mr"||!LRE)return s;var i=LANG=="hi"?0:1;return s.replace(LRE,function(m,p,k){return p?m:DM[k][i]})}
+function applyLang(){document.documentElement.lang=LANG;
+["mr","hi","en"].forEach(function(l){var b=$("l"+l);if(b)b.className=l==LANG?"on":""});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+L.forEach(function(n){var p=n.parentNode&&n.parentNode.nodeName;if(p=="SCRIPT"||p=="STYLE"||p=="TEXTAREA")return;if(n.__o===undefined)n.__o=n.nodeValue;var t=trs(n.__o);if(n.nodeValue!==t)n.nodeValue=t});
+document.querySelectorAll("[placeholder],[title]").forEach(function(e){["placeholder","title"].forEach(function(a){if(e.hasAttribute(a)){if(e["__o"+a]===undefined)e["__o"+a]=e.getAttribute(a);e.setAttribute(a,trs(e["__o"+a]))}})})}
+function setLang(l){LANG=l;try{localStorage.setItem("lang-v1",l)}catch(e){}applyLang()}
+var _render=render;render=function(){_render();try{applyLang()}catch(e){}};
+render();
+var pf=S.leads.filter(function(x){return!x.done&&!(x.fu&&x.fu[ymd(new Date())])}).length;
+if(pf)toast("📞 आज "+pf+" लीड्सचे फॉलो-अप बाकी आहेत");
+</script>
+</body>
+</html>
